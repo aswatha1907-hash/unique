@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Destinations — TRIP TALES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="inner-page">
+  <div id="scroll-prog" aria-hidden="true"></div>
+  <header id="site-header" role="banner"></header>
+
+  <main style="padding-top:5rem">
+    <section class="section">
+      <div class="container">
+        <div class="sec-hd">
+          <span class="eyebrow">Global Destination Directory</span>
+          <h1 class="sec-title grad-text">EXPLORE BEAUTIFUL PLACES</h1>
+          <p class="sec-sub">Filter across alpine mountains, coral beaches, ancient cities, and untouched nature.</p>
+        </div>
+
+        <div class="filter-bar" role="search">
+          <div class="fb-search">
+            <i data-lucide="search" style="width:17px;height:17px;color:#61D9E8;flex-shrink:0"></i>
+            <label for="exp-search" class="sr-only">Search destinations</label>
+            <input type="search" id="exp-search" placeholder="Search country, landscape, or experience…" autocomplete="off" />
+          </div>
+
+          <div class="fb-chips" role="group" aria-label="Category filter">
+            <button type="button" class="chip active" data-f="all" aria-pressed="true">All Destinations</button>
+            <button type="button" class="chip" data-f="Mountains" aria-pressed="false">Mountains</button>
+            <button type="button" class="chip" data-f="Beaches" aria-pressed="false">Beaches</button>
+            <button type="button" class="chip" data-f="Adventure" aria-pressed="false">Adventure</button>
+            <button type="button" class="chip" data-f="Cities" aria-pressed="false">Cities</button>
+            <button type="button" class="chip" data-f="Nature" aria-pressed="false">Nature</button>
+            <button type="button" class="chip" data-f="Historical Places" aria-pressed="false">Historical Places</button>
+            <button type="button" class="chip" data-f="Islands" aria-pressed="false">Islands</button>
+          </div>
+
+          <div class="fb-selects" style="display:flex;gap:0.5rem;flex-wrap:wrap">
+            <label for="fb-continent" class="sr-only">Filter by region</label>
+            <select id="fb-continent">
+              <option value="all">All Regions</option>
+              <option value="Asia">Asia</option>
+              <option value="Europe">Europe</option>
+              <option value="America">America</option>
+              <option value="Africa & Oceania">Africa &amp; Oceania</option>
+            </select>
+            <label for="fb-sort" class="sr-only">Sort</label>
+            <select id="fb-sort">
+              <option value="default">Featured</option>
+              <option value="budget-asc">Budget: Low → High</option>
+              <option value="budget-desc">Budget: High → Low</option>
+              <option value="az">Name: A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-bar" aria-live="polite">
+          Showing <strong id="res-count">0</strong> destinations
+        </div>
+
+        <div id="dest-grid" class="dest-grid"></div>
+
+        <div id="dest-empty" class="empty-state hidden">
+          <div class="es-icon">🧭</div>
+          <h3>No destinations matched your filter</h3>
+          <p style="color:var(--text-muted);margin:0.5rem 0 1.25rem">Try resetting filters or searching a broader region.</p>
+          <button type="button" id="reset-filters-btn" class="btn btn-primary btn-sm">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-bottom">
+      <span>© 2026 TRIP TALES · YOUR WORLD. YOUR JOURNEY. YOUR STORY.</span>
+      <a href="planner.html" class="dc-explore-link">Launch AI Trip Planner →</a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/destinations.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      TT.initExplorer();
+    });
+  </script>
+</body>
+</html>

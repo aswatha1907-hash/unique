@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="TRIP TALES — YOUR WORLD. YOUR JOURNEY. YOUR STORY. AI-powered cinematic and futuristic 3D travel planning platform." />
+  <meta name="theme-color" content="#0B1013" />
+  <title>TRIP TALES — Your World. Your Journey. Your Story.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+<div id="scroll-prog" aria-hidden="true"></div>
+
+<div id="preloader" role="status" aria-label="Loading Trip Tales">
+  <div class="pl-wrap">
+    <div class="pl-orbit" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9.5" stroke="#61D9E8" stroke-width="1.5"/>
+        <ellipse cx="12" cy="12" rx="4.5" ry="9.5" stroke="#9B8AFF" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="pl-logo">TRIP <span>TALES</span></div>
+    <div class="pl-tagline">YOUR WORLD. YOUR JOURNEY. YOUR STORY.</div>
+    <div class="pl-bar"><div class="pl-fill"></div></div>
+  </div>
+</div>
+
+<header id="site-header" role="banner"></header>
+
+<main id="main">
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="hero" aria-labelledby="hero-h1">
+    <div class="hero-bg">
+      <div class="hero-slides">
+        <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=85')"></div>
+        <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1504829857797-ddff29c27927?w=1920&q=85')"></div>
+        <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1920&q=85')"></div>
+        <div class="hero-slide" style="background-image:url('images/hero-bg.jpg')"></div>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-grid-glow" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-inner">
+      <!-- Left Content -->
+      <div class="hero-copy">
+        <div class="hero-label hero-anim">
+          <span class="hero-label-dot" aria-hidden="true"></span>
+          <span>EXPLORE THE WORLD</span>
+        </div>
+
+        <h1 id="hero-h1" class="hero-h1 hero-anim">
+          DISCOVER THE<br>
+          <span class="accent-line">WORLD DIFFERENTLY.</span>
+        </h1>
+
+        <p class="hero-sub hero-anim">
+          Explore extraordinary destinations, discover hidden experiences and create unforgettable journeys with intelligent travel planning.
+        </p>
+
+        <div class="hero-cta hero-anim">
+          <a href="#explore" class="btn btn-primary btn-lg">EXPLORE DESTINATIONS</a>
+          <a href="#planner" class="btn btn-glass btn-lg">PLAN YOUR JOURNEY</a>
+        </div>
+      </div>
+
+      <!-- Right Side: Interactive 3D Earth -->
+      <div class="hero-globe-stage hero-anim" aria-label="Interactive 3D Earth destination globe">
+        <div class="globe-aura" aria-hidden="true"></div>
+        <div id="globe-canvas-wrap">
+          <div class="globe-hint-pill">
+            <span>Drag to rotate · Click marker</span>
+          </div>
+          <div id="globe-tooltip" class="globe-tooltip hidden" role="status"></div>
+          <div id="globe-info-card" class="globe-info-card hidden" aria-live="polite"></div>
+        </div>
+
+        <div id="globe-fallback" class="globe-fallback hidden">
+          <span class="eyebrow" style="margin-bottom:0">3D Globe Fallback</span>
+          <h3 style="color:#fff;font-family:var(--ff-display)">Interactive World Highlights</h3>
+          <p style="font-size:0.84rem;color:var(--text-muted)">Select a global marker to preview destination details:</p>
+          <div class="globe-fallback-pills"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Globe Markers Section -->
+    <div class="hero-bottom-bar">
+      <div class="hero-featured-strip" role="group" aria-label="Globe destination markers">
+        <span class="hfs-label">Globe Markers</span>
+        <div class="hfs-rows">
+          <div class="hfs-row">
+            <button type="button" class="hfs-chip" data-globe="india"><span class="hfs-code">IN</span> – India</button>
+            <button type="button" class="hfs-chip" data-globe="japan"><span class="hfs-code">JP</span> – Japan</button>
+            <button type="button" class="hfs-chip" data-globe="switzerland"><span class="hfs-code">CH</span> – Switzerland</button>
+            <button type="button" class="hfs-chip" data-globe="maldives"><span class="hfs-code">MV</span> – Maldives</button>
+          </div>
+          <div class="hfs-row">
+            <button type="button" class="hfs-chip" data-globe="italy"><span class="hfs-code">IT</span> – Italy</button>
+            <button type="button" class="hfs-chip" data-globe="iceland"><span class="hfs-code">IS</span> – Iceland</button>
+            <button type="button" class="hfs-chip" data-globe="new-zealand"><span class="hfs-code">NZ</span> – New Zealand</button>
+            <button type="button" class="hfs-chip" data-globe="australia"><span class="hfs-code">AU</span> – Australia</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STATS STRIP ==================== -->
+  <section class="stats-strip" aria-label="Platform highlights">
+    <div class="ss-inner">
+      <div class="ss-item rv" data-target="34" data-suffix="+">
+        <span class="ss-num">0+</span>
+        <span class="ss-label">Global Destinations</span>
+      </div>
+      <div class="ss-item rv" data-target="8" data-suffix=" 3D">
+        <span class="ss-num">0</span>
+        <span class="ss-label">Interactive Globe Nodes</span>
+      </div>
+      <div class="ss-item rv" data-target="49" data-suffix="★" data-dec="1">
+        <span class="ss-num">4.9★</span>
+        <span class="ss-label">Traveller Rating</span>
+      </div>
+      <div class="ss-item rv" data-target="100" data-suffix="%">
+        <span class="ss-num">0%</span>
+        <span class="ss-label">Offline-Ready Storage</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 1. POPULAR DESTINATIONS ==================== -->
+  <section class="section" aria-labelledby="pop-h2">
+    <div class="container">
+      <div class="sec-hd-row">
+        <div class="sec-hd">
+          <span class="eyebrow">World Icons</span>
+          <h2 id="pop-h2" class="sec-title grad-text">POPULAR DESTINATIONS</h2>
+          <p class="sec-sub">Most celebrated alpine peaks, cultural capitals, and tropical lagoons.</p>
+        </div>
+        <a href="explore.html" class="btn btn-glass btn-sm">Explore All →</a>
+      </div>
+      <div id="car-popular" class="dest-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. TRENDING TRAVEL PLACES ==================== -->
+  <section class="section section-alt" aria-labelledby="trend-h2">
+    <div class="container">
+      <div class="sec-hd-row">
+        <div class="sec-hd">
+          <span class="eyebrow">Rising Stars</span>
+          <h2 id="trend-h2" class="sec-title grad-text">TRENDING TRAVEL PLACES</h2>
+          <p class="sec-sub">Northern lights, Mediterranean islands, futuristic gardens, and coastal skylines.</p>
+        </div>
+        <a href="explore.html" class="btn btn-glass btn-sm">View Trending →</a>
+      </div>
+      <div id="car-trending" class="dest-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. HIDDEN GEMS AROUND THE WORLD ==================== -->
+  <section class="section" aria-labelledby="gems-h2">
+    <div class="container">
+      <div class="sec-hd-row">
+        <div class="sec-hd">
+          <span class="eyebrow">Off the Beaten Path</span>
+          <h2 id="gems-h2" class="sec-title grad-text">HIDDEN GEMS AROUND THE WORLD</h2>
+          <p class="sec-sub">Lakeside alpine hamlets, limestone karst bays, misty tea hills, and quiet fjords.</p>
+        </div>
+        <a href="explore.html?category=Nature" class="btn btn-glass btn-sm">Discover More →</a>
+      </div>
+      <div id="car-hidden-gems" class="dest-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. EXPLORE BY TRAVEL STYLE ==================== -->
+  <section class="section section-alt" aria-labelledby="styles-h2">
+    <div class="container">
+      <div class="sec-hd">
+        <span class="eyebrow">Curated Journeys</span>
+        <h2 id="styles-h2" class="sec-title grad-text">EXPLORE BY TRAVEL STYLE</h2>
+        <p class="sec-sub">Choose the atmosphere that fits your next expedition.</p>
+      </div>
+
+      <div class="style-showcase-grid">
+        <a href="planner.html?style=Adventure" class="style-photo-card">
+          <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=900&auto=format&fit=crop&q=80" alt="Adventure Travel" class="spc-img" loading="lazy" onerror="this.onerror=null;this.src='images/hero-bg.jpg'" />
+          <div class="spc-ov"></div>
+          <div class="spc-body">
+            <span class="spc-tag">Expeditions</span>
+            <div class="spc-title">Adventure</div>
+            <p class="spc-desc">Himalayan treks, safaris, glaciers &amp; fiords</p>
+          </div>
+        </a>
+        <a href="planner.html?style=Luxury" class="style-photo-card">
+          <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=900&auto=format&fit=crop&q=80" alt="Luxury Travel" class="spc-img" loading="lazy" onerror="this.onerror=null;this.src='images/hero-bg.jpg'" />
+          <div class="spc-ov"></div>
+          <div class="spc-body">
+            <span class="spc-tag">Boutique Stays</span>
+            <div class="spc-title">Luxury</div>
+            <p class="spc-desc">Caldera suites, private villas &amp; fine dining</p>
+          </div>
+        </a>
+        <a href="explore.html?category=Beaches" class="style-photo-card">
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=900&auto=format&fit=crop&q=80" alt="Beaches" class="spc-img" loading="lazy" onerror="this.onerror=null;this.src='images/hero-bg.jpg'" />
+          <div class="spc-ov"></div>
+          <div class="spc-body">
+            <span class="spc-tag">Coastal Escapes</span>
+            <div class="spc-title">Beaches</div>
+            <p class="spc-desc">Turquoise coral lagoons &amp; golden shorelines</p>
+          </div>
+        </a>
+        <a href="explore.html?category=Mountains" class="style-photo-card">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&auto=format&fit=crop&q=80" alt="Mountains" class="spc-img" loading="lazy" onerror="this.onerror=null;this.src='images/hero-bg.jpg'" />
+          <div class="spc-ov"></div>
+          <div class="spc-body">
+            <span class="spc-tag">Alpine Peaks</span>
+            <div class="spc-title">Mountains</div>
+            <p class="spc-desc">Snowy summits, mountain rails &amp; valleys</p>
+          </div>
+        </a>
+        <a href="explore.html?category=Nature" class="style-photo-card">
+          <img src="https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=900&auto=format&fit=crop&q=80" alt="Nature Escapes" class="spc-img" loading="lazy" onerror="this.onerror=null;this.src='images/hero-bg.jpg'" />
+          <div class="spc-ov"></div>
+          <div class="spc-body">
+            <span class="spc-tag">Wild Landscapes</span>
+            <div class="spc-title">Nature</div>
+            <p class="spc-desc">Glacial lakes, waterfalls &amp; emerald forests</p>
+          </div>
+        </a>
+        <a href="explore.html?category=Historical%20Places" class="style-photo-card">
+          <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=900&auto=format&fit=crop&q=80" alt="Cultural Experiences" class="spc-img" loading="lazy" onerror="this.onerror=null;this.src='images/hero-bg.jpg'" />
+          <div class="spc-ov"></div>
+          <div class="spc-body">
+            <span class="spc-tag">Heritage &amp; Art</span>
+            <div class="spc-title">Cultural Experiences</div>
+            <p class="spc-desc">Ancient monuments, local cuisine &amp; traditions</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. BEAUTIFUL NATURE ESCAPES ==================== -->
+  <section class="section" aria-labelledby="nature-h2">
+    <div class="container">
+      <div class="sec-hd-row">
+        <div class="sec-hd">
+          <span class="eyebrow">Wilderness &amp; Landscapes</span>
+          <h2 id="nature-h2" class="sec-title grad-text">BEAUTIFUL NATURE ESCAPES</h2>
+          <p class="sec-sub">Glacial lakes, emerald tea hills, coastal mountains, and pristine wilderness parks.</p>
+        </div>
+        <a href="explore.html?category=Nature" class="btn btn-glass btn-sm">Explore Nature →</a>
+      </div>
+      <div id="car-nature" class="dest-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. TOP ADVENTURE EXPERIENCES ==================== -->
+  <section class="section section-alt" aria-labelledby="adv-h2">
+    <div class="container">
+      <div class="sec-hd-row">
+        <div class="sec-hd">
+          <span class="eyebrow">Active Expeditions</span>
+          <h2 id="adv-h2" class="sec-title grad-text">TOP ADVENTURE EXPERIENCES</h2>
+          <p class="sec-sub">Andean sky citadels, Kenyan safaris, Himalayan passes, and canyon trails.</p>
+        </div>
+        <a href="explore.html?category=Adventure" class="btn btn-glass btn-sm">View Adventures →</a>
+      </div>
+      <div id="car-adventure" class="dest-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. RECOMMENDED DESTINATIONS ==================== -->
+  <section class="section" aria-labelledby="rec-h2">
+    <div class="container">
+      <div class="sec-hd-row">
+        <div class="sec-hd">
+          <span class="eyebrow">Editor’s Pick</span>
+          <h2 id="rec-h2" class="sec-title grad-text">RECOMMENDED DESTINATIONS</h2>
+          <p class="sec-sub">Balanced routes combining iconic landmarks, local cuisine, and seamless logistics.</p>
+        </div>
+        <a href="explore.html" class="btn btn-glass btn-sm">All 34 Destinations →</a>
+      </div>
+      <div id="car-recommended" class="dest-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== DESTINATION EXPLORER ==================== -->
+  <section id="explore" class="section section-alt" aria-labelledby="exp-h2">
+    <div class="container">
+      <div class="sec-hd">
+        <span class="eyebrow">Destination Explorer</span>
+        <h2 id="exp-h2" class="sec-title grad-text">EXPLORE BEAUTIFUL PLACES</h2>
+        <p class="sec-sub">Search 34+ destinations by country or city across mountains, beaches, islands, historic wonders, and global cities.</p>
+      </div>
+
+      <div class="filter-bar" role="search" aria-label="Filter destinations">
+        <div class="fb-search">
+          <i data-lucide="search" style="width:17px;height:17px;color:#61D9E8;flex-shrink:0"></i>
+          <label for="exp-search" class="sr-only">Search destinations</label>
+          <input type="search" id="exp-search" placeholder="Search Tokyo, Banff, Santorini, Kerala, Peru…" autocomplete="off" />
+        </div>
+
+        <div class="fb-chips" role="group" aria-label="Destination category filters">
+          <button type="button" class="chip active" data-f="all" aria-pressed="true">All Destinations</button>
+          <button type="button" class="chip" data-f="Mountains" aria-pressed="false">Mountains</button>
+          <button type="button" class="chip" data-f="Beaches" aria-pressed="false">Beaches</button>
+          <button type="button" class="chip" data-f="Adventure" aria-pressed="false">Adventure</button>
+          <button type="button" class="chip" data-f="Cities" aria-pressed="false">Cities</button>
+          <button type="button" class="chip" data-f="Nature" aria-pressed="false">Nature</button>
+          <button type="button" class="chip" data-f="Historical Places" aria-pressed="false">Historical Places</button>
+          <button type="button" class="chip" data-f="Islands" aria-pressed="false">Islands</button>
+        </div>
+
+        <div class="fb-selects" style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <label for="fb-continent" class="sr-only">Filter by region</label>
+          <select id="fb-continent">
+            <option value="all">All Regions</option>
+            <option value="Asia">Asia</option>
+            <option value="Europe">Europe</option>
+            <option value="America">America</option>
+            <option value="Africa & Oceania">Africa &amp; Oceania</option>
+          </select>
+          <label for="fb-sort" class="sr-only">Sort destinations</label>
+          <select id="fb-sort">
+            <option value="default">Featured Order</option>
+            <option value="budget-asc">Budget: Low → High</option>
+            <option value="budget-desc">Budget: High → Low</option>
+            <option value="az">Name: A → Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-bar" aria-live="polite">
+        Showing <strong id="res-count">12</strong> destinations · <a href="explore.html" class="dc-explore-link">Browse All 34 Destinations →</a>
+      </div>
+
+      <div id="dest-grid" class="dest-grid"></div>
+
+      <div id="dest-empty" class="empty-state hidden" role="status">
+        <div class="es-icon">🧭</div>
+        <h3>No matching destinations</h3>
+        <p style="color:var(--text-muted);margin:0.5rem 0 1.25rem">Try clearing your search or selecting another landscape filter.</p>
+        <button type="button" id="reset-filters-btn" class="btn btn-primary btn-sm">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== AI SMART TRIP PLANNER ==================== -->
+  <section id="planner" class="section section-alt" aria-labelledby="plan-h2">
+    <div class="container">
+      <div class="sec-hd rv">
+        <span class="eyebrow">AI Smart Trip Planner</span>
+        <h2 id="plan-h2" class="sec-title grad-text">LET AI PLAN YOUR NEXT ADVENTURE</h2>
+        <p class="sec-sub">Tell us your travel preferences and get a personalized journey with day-wise itineraries, accommodation, dining, and budget intelligence.</p>
+      </div>
+
+      <div class="planner-layout">
+        <div class="planner-form-card rv">
+          <form id="ai-plan-form" novalidate aria-label="AI trip planner form">
+            <div class="fg">
+              <label for="pf-start-loc">1. Starting Location *</label>
+              <input type="text" id="pf-start-loc" placeholder="e.g. Bengaluru, Mumbai, London" value="Bengaluru" required />
+              <span class="ferr" id="pf-start-loc-err" role="alert"></span>
+            </div>
+
+            <div class="fg">
+              <label for="pf-dest">2. Destination *</label>
+              <select id="pf-dest" required>
+                <option value="">Select destination…</option>
+              </select>
+              <span class="ferr" id="pf-dest-err" role="alert"></span>
+            </div>
+
+            <div class="fg-row">
+              <div class="fg">
+                <label for="pf-start">3. Departure Date *</label>
+                <input type="date" id="pf-start" required />
+                <span class="ferr" id="pf-start-err" role="alert"></span>
+              </div>
+              <div class="fg">
+                <label for="pf-end">4. Return Date *</label>
+                <input type="date" id="pf-end" required />
+                <span class="ferr" id="pf-end-err" role="alert"></span>
+              </div>
+            </div>
+
+            <div id="dur-display" class="dur-badge">⏱ Calculating duration…</div>
+
+            <div class="fg-row">
+              <div class="fg">
+                <label for="pf-trav">5. Travellers *</label>
+                <div style="display:flex;gap:0.4rem;align-items:center">
+                  <button type="button" id="trav-minus" class="btn btn-glass btn-sm" aria-label="Decrease travellers">−</button>
+                  <input type="number" id="pf-trav" min="1" max="50" value="2" required style="text-align:center" />
+                  <button type="button" id="trav-plus" class="btn btn-glass btn-sm" aria-label="Increase travellers">+</button>
+                </div>
+                <span class="ferr" id="pf-trav-err" role="alert"></span>
+              </div>
+              <div class="fg">
+                <label for="pf-budget">6. Target Budget (₹)</label>
+                <input type="number" id="pf-budget" min="0" placeholder="Auto-estimate" />
+              </div>
+            </div>
+
+            <div class="fg">
+              <label>7. Travel Style</label>
+              <div class="pill-selector-grid" role="radiogroup" aria-label="Travel style">
+                <label class="pill-opt"><input type="radio" name="pf-style" value="Adventure" checked /><span class="pill-card">🧗 Adventure</span></label>
+                <label class="pill-opt"><input type="radio" name="pf-style" value="Relaxation" /><span class="pill-card">🌅 Relaxation</span></label>
+                <label class="pill-opt"><input type="radio" name="pf-style" value="Luxury" /><span class="pill-card">✦ Luxury</span></label>
+                <label class="pill-opt"><input type="radio" name="pf-style" value="Budget" /><span class="pill-card">💰 Budget</span></label>
+                <label class="pill-opt"><input type="radio" name="pf-style" value="Family" /><span class="pill-card">👨‍👩‍👧 Family</span></label>
+                <label class="pill-opt"><input type="radio" name="pf-style" value="Solo" /><span class="pill-card">🧭 Solo</span></label>
+              </div>
+            </div>
+
+            <div class="fg">
+              <label>8. Interests</label>
+              <div class="interest-chips" role="group" aria-label="Travel interests">
+                <label class="int-opt"><input type="checkbox" name="pf-prefs" value="Nature" checked /><span class="int-chip">🌿 Nature</span></label>
+                <label class="int-opt"><input type="checkbox" name="pf-prefs" value="Photography" checked /><span class="int-chip">📸 Photography</span></label>
+                <label class="int-opt"><input type="checkbox" name="pf-prefs" value="Food" /><span class="int-chip">🍜 Food</span></label>
+                <label class="int-opt"><input type="checkbox" name="pf-prefs" value="Shopping" /><span class="int-chip">🛍️ Shopping</span></label>
+                <label class="int-opt"><input type="checkbox" name="pf-prefs" value="Culture" /><span class="int-chip">🎭 Culture</span></label>
+                <label class="int-opt"><input type="checkbox" name="pf-prefs" value="Adventure" /><span class="int-chip">⛰️ Adventure</span></label>
+                <label class="int-opt"><input type="checkbox" name="pf-prefs" value="Historical places" /><span class="int-chip">🏛️ Historical places</span></label>
+              </div>
+            </div>
+
+            <button type="submit" id="gen-btn" class="btn btn-primary btn-full btn-lg">
+              <span class="btn-inner">
+                <span class="btn-spinner hidden"></span>
+                <span class="btn-txt">✨ GENERATE MY TRIP</span>
+              </span>
+            </button>
+
+            <div class="ai-notice">
+              <i data-lucide="cpu" style="width:16px;height:16px;color:#9B8AFF;flex-shrink:0;margin-top:2px"></i>
+              <span>Demo Mode: Generates personalized sample itineraries from curated Trip Tales data. Architecture ready for backend AI API integration (no frontend keys exposed).</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- AI Dashboard Output -->
+        <div id="ai-output-panel" class="rv">
+          <div id="itin-empty" class="itin-empty">
+            <div class="ie-orb" aria-hidden="true">🌍</div>
+            <h3 style="font-family:var(--ff-display);font-size:1.5rem;color:#fff;margin-bottom:0.5rem">Your Personalized Travel Dashboard</h3>
+            <p style="color:var(--text-muted);max-width:460px">Select your starting city, destination, style, and interests, then click <strong>GENERATE MY TRIP</strong> to unlock your complete day-wise itinerary and expense blueprint.</p>
+          </div>
+
+          <div id="itin-content" class="ai-dashboard hidden">
+            <div class="ai-overview-banner">
+              <div id="aob-bg" class="aob-bg"></div>
+              <div class="aob-inner">
+                <div>
+                  <span id="itin-source-badge" class="eyebrow" style="margin-bottom:0.4rem">Sample AI Engine</span>
+                  <h3 id="itin-title" class="aob-title"></h3>
+                  <div id="itin-meta" class="aob-meta"></div>
+                  <p id="itin-overview" class="aob-overview"></p>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+                  <button type="button" id="save-trip-btn" class="btn btn-primary btn-sm">💾 Save Trip</button>
+                  <button type="button" id="bookmark-trip-btn" class="btn btn-glass btn-sm">🔖 Bookmark</button>
+                  <button type="button" id="print-itin-btn" class="btn btn-outline btn-sm">🖨️ Print</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ai-kpi-grid">
+              <div class="ai-kpi"><div class="ai-kpi-lbl">Est. Total</div><div id="kpi-total" class="ai-kpi-val cyan">₹0</div></div>
+              <div class="ai-kpi"><div class="ai-kpi-lbl">Per Person</div><div id="kpi-pp" class="ai-kpi-val">₹0</div></div>
+              <div class="ai-kpi"><div class="ai-kpi-lbl">Duration</div><div id="kpi-days" class="ai-kpi-val">0 Days</div></div>
+              <div class="ai-kpi"><div class="ai-kpi-lbl">Style</div><div id="kpi-style" class="ai-kpi-val">—</div></div>
+            </div>
+
+            <div class="ai-reco-grid">
+              <div class="reco-box"><h4>📍 Recommended Places</h4><ul id="reco-places" class="reco-list"></ul></div>
+              <div class="reco-box"><h4>✨ Suggested Activities</h4><ul id="reco-activities" class="reco-list"></ul></div>
+              <div class="reco-box"><h4>🏨 Accommodation Suggestions</h4><ul id="reco-stays" class="reco-list"></ul></div>
+              <div class="reco-box"><h4>🍜 Food Recommendations</h4><ul id="reco-foods" class="reco-list"></ul></div>
+              <div class="reco-box"><h4>🚆 Transportation</h4><ul id="reco-transport" class="reco-list"></ul></div>
+              <div class="reco-box"><h4>💳 Estimated Expenses</h4><ul id="reco-expenses" class="reco-list"></ul></div>
+            </div>
+
+            <div id="timeline" class="timeline" aria-label="Day-wise itinerary"></div>
+
+            <div class="card">
+              <h4 style="color:#fff;margin-bottom:0.35rem">+ Add Custom Activity</h4>
+              <div class="add-act-row">
+                <select id="aa-day" aria-label="Select day"></select>
+                <input type="time" id="aa-time" value="11:00" aria-label="Activity time" />
+                <input type="text" id="aa-title" placeholder="Activity title…" aria-label="Activity title" />
+                <select id="aa-cat" aria-label="Category">
+                  <option value="sightseeing">Sightseeing</option>
+                  <option value="food">Food</option>
+                  <option value="adventure">Adventure</option>
+                  <option value="relaxation">Relaxation</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="travel">Travel</option>
+                </select>
+                <input type="text" id="aa-notes" placeholder="Optional note…" aria-label="Activity notes" />
+                <button type="button" id="aa-add-btn" class="btn btn-primary btn-sm">Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SMART BUDGET CALCULATOR ==================== -->
+  <section id="budget" class="section" aria-labelledby="bud-h2">
+    <div class="container">
+      <div class="sec-hd rv">
+        <span class="eyebrow">Smart Budget Calculator</span>
+        <h2 id="bud-h2" class="sec-title grad-text">CALCULATE YOUR JOURNEY</h2>
+        <p class="sec-sub">Live expense breakdowns, animated totals, and per-person analytics so every journey stays effortless.</p>
+      </div>
+
+      <div class="budget-grid">
+        <div class="card rv">
+          <h3 class="card-title">Trip Expense Inputs</h3>
+          <form id="bud-form" novalidate>
+            <div class="fg">
+              <label for="bud-dest">Destination Preset (Optional)</label>
+              <select id="bud-dest"><option value="">Custom Budget</option></select>
+            </div>
+            <div class="fg-row">
+              <div class="fg"><label for="bt">Travellers</label><input type="number" id="bt" min="1" max="50" value="2" /></div>
+              <div class="fg"><label for="bd">Days</label><input type="number" id="bd" min="1" max="365" value="5" /></div>
+            </div>
+            <div class="bud-cats">
+              <div class="fg"><label for="bc-hotel">🏨 Accommodation (₹)</label><input type="number" id="bc-hotel" min="0" value="24000" /></div>
+              <div class="fg"><label for="bc-food">🍜 Food (₹)</label><input type="number" id="bc-food" min="0" value="12000" /></div>
+              <div class="fg"><label for="bc-transport">✈️ Transportation (₹)</label><input type="number" id="bc-transport" min="0" value="18000" /></div>
+              <div class="fg"><label for="bc-sight">🧗 Activities (₹)</label><input type="number" id="bc-sight" min="0" value="9000" /></div>
+              <div class="fg" style="grid-column:span 2"><label for="bc-other">🎒 Other Expenses (₹)</label><input type="number" id="bc-other" min="0" value="4000" /></div>
+            </div>
+            <button type="button" id="bud-reset-btn" class="btn btn-outline btn-sm">↺ Reset Defaults</button>
+          </form>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1.5rem" class="rv">
+          <div class="card">
+            <div class="bud-totals-grid">
+              <div class="bt-card featured"><span class="bt-lbl">Total Estimated Cost</span><span id="bud-total" class="bt-val">₹0</span></div>
+              <div class="bt-card"><span class="bt-lbl">Per-Person Cost</span><span id="bud-per-trav" class="bt-val">₹0</span></div>
+              <div class="bt-card"><span class="bt-lbl">Per-Day Cost</span><span id="bud-per-day" class="bt-val">₹0</span></div>
+              <div class="bt-card"><span class="bt-lbl">Accommodation Total</span><span id="bud-acc-tot" class="bt-val">₹0</span></div>
+              <div class="bt-card"><span class="bt-lbl">Food Total</span><span id="bud-food-tot" class="bt-val">₹0</span></div>
+              <div class="bt-card"><span class="bt-lbl">Transportation Total</span><span id="bud-trans-tot" class="bt-val">₹0</span></div>
+              <div class="bt-card"><span class="bt-lbl">Activities Total</span><span id="bud-act-tot" class="bt-val">₹0</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Category Breakdown</h3>
+            <div class="chart-wrap">
+              <div class="donut-container">
+                <canvas id="donut-canvas" width="200" height="200" aria-label="Budget breakdown chart"></canvas>
+                <div class="donut-center-text"><span id="donut-pct">0%</span><small>top share</small></div>
+              </div>
+              <div id="donut-legend" class="donut-legend"></div>
+            </div>
+            <div id="bud-bars" style="margin-top:1.25rem"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE MAP ==================== -->
+  <section id="map-section" class="section section-alt" aria-labelledby="map-h2">
+    <div class="container">
+      <div class="sec-hd rv">
+        <span class="eyebrow">Interactive World Map</span>
+        <h2 id="map-h2" class="sec-title grad-text">EXPLORE ON THE MAP</h2>
+        <p class="sec-sub">Inspect destinations, click glowing markers to reveal nearby attractions, and jump directly into any country guide.</p>
+      </div>
+
+      <div class="map-shell rv">
+        <div class="map-toolbar">
+          <div id="map-dest-pills" class="map-dest-pills"></div>
+          <span style="font-size:0.76rem;color:var(--text-muted)">Powered by OpenStreetMap &amp; Leaflet</span>
+        </div>
+        <div id="leaflet-map"></div>
+        <div id="map-offline-fallback" class="empty-state hidden">
+          <div class="es-icon">🗺️</div>
+          <h3>Interactive Map Unavailable Offline</h3>
+          <p style="color:var(--text-muted)">Connect to the internet to load OpenStreetMap tiles, or use the 3D globe and Destination Explorer above.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MY TRIPS QUICK DASHBOARD ==================== -->
+  <section id="mytrips" class="section" aria-labelledby="myt-h2">
+    <div class="container">
+      <div class="sec-hd rv">
+        <span class="eyebrow">Personal Travel Hub</span>
+        <h2 id="myt-h2" class="sec-title grad-text">MY TRIPS DASHBOARD</h2>
+        <p class="sec-sub">Access your upcoming expeditions, saved itineraries, completed journeys, and bookmarked destinations — persisted automatically.</p>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.5rem">
+        <div class="mytrips-tabs" style="margin-bottom:0" role="tablist">
+          <button type="button" class="mt-tab active" data-tab="all" role="tab" aria-selected="true">All Trips</button>
+          <button type="button" class="mt-tab" data-tab="upcoming" role="tab" aria-selected="false">Upcoming</button>
+          <button type="button" class="mt-tab" data-tab="saved" role="tab" aria-selected="false">Saved</button>
+          <button type="button" class="mt-tab" data-tab="completed" role="tab" aria-selected="false">Completed</button>
+          <button type="button" class="mt-tab" data-tab="favourites" role="tab" aria-selected="false">❤️ Saved Destinations</button>
+        </div>
+        <a href="dashboard.html" class="btn btn-glass btn-sm">Open Full Dashboard →</a>
+      </div>
+
+      <div id="mytrips-grid" class="mytrips-grid"></div>
+      <div id="mytrips-empty" class="empty-state hidden">
+        <div class="es-icon">✈️</div>
+        <h3>No trips in this view yet</h3>
+        <p style="color:var(--text-muted);margin:0.5rem 0 1.25rem">Use the AI Smart Planner above to create and save your first journey.</p>
+        <a href="#planner" class="btn btn-primary btn-sm">Plan a Journey</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT & CONTACT ==================== -->
+  <section id="about" class="section section-alt" aria-labelledby="about-h2">
+    <div class="container">
+      <div class="about-grid rv">
+        <div>
+          <span class="eyebrow">About Trip Tales</span>
+          <h2 id="about-h2" class="sec-title grad-text">CRAFTED FOR MODERN EXPLORERS</h2>
+          <p class="sec-sub" style="margin-bottom:1.25rem">
+            Trip Tales unites cinematic expedition storytelling with intelligent spatial planning—allowing travellers to explore the globe in 3D, craft realistic itineraries, and manage budgets transparently without fake live pricing or dark patterns.
+          </p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap">
+            <a href="explore.html" class="btn btn-primary">Explore Destinations</a>
+            <a href="login.html" class="btn btn-glass">Traveller Account</a>
+          </div>
+        </div>
+        <div class="about-cards">
+          <div class="about-stat-card"><div class="asc-num">3D</div><div class="asc-label">Interactive Earth Globe</div></div>
+          <div class="about-stat-card"><div class="asc-num">AI</div><div class="asc-label">Structured Trip Blueprints</div></div>
+          <div class="about-stat-card"><div class="asc-num">100%</div><div class="asc-label">Transparent Estimates</div></div>
+          <div class="about-stat-card"><div class="asc-num">24/7</div><div class="asc-label">Local &amp; Cloud Ready</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="foot-inner">
+    <div>
+      <div class="brand-name">TRIP <span>TALES</span></div>
+      <div class="foot-tag">YOUR WORLD. YOUR JOURNEY. YOUR STORY.</div>
+      <p class="foot-desc">A cinematic and futuristic travel planning platform combining interactive 3D Earth exploration, AI itinerary design, and smart budgeting.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="explore.html">All Destinations</a></li>
+        <li><a href="explore.html?category=Mountains">Mountains</a></li>
+        <li><a href="explore.html?category=Beaches">Beaches</a></li>
+        <li><a href="explore.html?category=Nature">Forests &amp; Nature</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Planning Tools</h4>
+      <ul>
+        <li><a href="planner.html">AI Trip Planner</a></li>
+        <li><a href="planner.html#budget">Budget Calculator</a></li>
+        <li><a href="dashboard.html">My Trips Dashboard</a></li>
+        <li><a href="index.html#map-section">Interactive Map</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Account</h4>
+      <ul>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Create Account</a></li>
+        <li><a href="login.html#profile">Traveller Profile</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 TRIP TALES · YOUR WORLD. YOUR JOURNEY. YOUR STORY.</span>
+    <span><span id="api-status-dot" class="api-dot offline"></span><span id="api-status-txt">Storage: Browser localStorage</span></span>
+  </div>
+</footer>
+
+<!-- Confirm Modal -->
+<div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cm-title" aria-hidden="true">
+  <div class="modal-box confirm-box">
+    <h3 id="cm-title" style="color:#fff;margin-bottom:0.5rem">Confirm Action</h3>
+    <p id="cm-msg" style="color:var(--text-muted);margin-bottom:1.5rem"></p>
+    <div style="display:flex;gap:0.75rem;justify-content:center">
+      <button type="button" id="cm-cancel" class="btn btn-outline btn-sm">Cancel</button>
+      <button type="button" id="cm-ok" class="btn btn-danger btn-sm">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Libraries -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+
+<!-- App Modules -->
+<script src="js/main.js" defer></script>
+<script src="js/navigation.js" defer></script>
+<script src="js/destinations.js" defer></script>
+<script src="js/globe.js" defer></script>
+<script src="js/planner.js" defer></script>
+<script src="js/budget.js" defer></script>
+<script src="js/map.js" defer></script>
+<script src="js/dashboard.js" defer></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const safeInit = (fn) => { try { fn?.(); } catch (err) { console.error(err); } };
+    safeInit(() => TT.initHomepageCuratedSections());
+    safeInit(() => TT.initExplorer({ maxItems: 12 }));
+    safeInit(() => TT.initGlobe());
+    safeInit(() => TT.initPlanner());
+    safeInit(() => TT.initBudget());
+    safeInit(() => TT.initMap());
+    safeInit(() => TT.initDashboard());
+
+    // Hero featured globe chips
+    document.querySelectorAll('.hfs-chip[data-globe]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.hfs-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        TT.focusGlobeDestination?.(btn.dataset.globe);
+      });
+    });
+  });
+</script>
+</body>
+</html>

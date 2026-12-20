@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Trip Planner &amp; Budget — TRIP TALES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="inner-page">
+  <div id="scroll-prog" aria-hidden="true"></div>
+  <header id="site-header" role="banner"></header>
+
+  <main style="padding-top:5rem">
+    <section id="planner" class="section">
+      <div class="container">
+        <div class="sec-hd">
+          <span class="eyebrow">AI Smart Trip Planner</span>
+          <h1 class="sec-title grad-text">LET AI PLAN YOUR NEXT ADVENTURE</h1>
+          <p class="sec-sub">Tell us your travel preferences and get a personalized journey with day-wise schedules, local stays, dining, and expense analytics.</p>
+        </div>
+
+        <div class="planner-layout">
+          <div class="planner-form-card">
+            <form id="ai-plan-form" novalidate>
+              <div class="fg">
+                <label for="pf-start-loc">1. Starting Location *</label>
+                <input type="text" id="pf-start-loc" placeholder="e.g. Bengaluru, Mumbai, New Delhi" value="Bengaluru" required />
+                <span class="ferr" id="pf-start-loc-err" role="alert"></span>
+              </div>
+              <div class="fg">
+                <label for="pf-dest">2. Destination *</label>
+                <select id="pf-dest" required><option value="">Select destination…</option></select>
+                <span class="ferr" id="pf-dest-err" role="alert"></span>
+              </div>
+              <div class="fg-row">
+                <div class="fg"><label for="pf-start">3. Departure Date *</label><input type="date" id="pf-start" required /><span class="ferr" id="pf-start-err" role="alert"></span></div>
+                <div class="fg"><label for="pf-end">4. Return Date *</label><input type="date" id="pf-end" required /><span class="ferr" id="pf-end-err" role="alert"></span></div>
+              </div>
+              <div id="dur-display" class="dur-badge">⏱ Calculating…</div>
+              <div class="fg-row">
+                <div class="fg">
+                  <label for="pf-trav">5. Travellers *</label>
+                  <div style="display:flex;gap:0.4rem;align-items:center">
+                    <button type="button" id="trav-minus" class="btn btn-glass btn-sm">−</button>
+                    <input type="number" id="pf-trav" min="1" max="50" value="2" required style="text-align:center" />
+                    <button type="button" id="trav-plus" class="btn btn-glass btn-sm">+</button>
+                  </div>
+                  <span class="ferr" id="pf-trav-err" role="alert"></span>
+                </div>
+                <div class="fg"><label for="pf-budget">6. Budget (₹)</label><input type="number" id="pf-budget" min="0" placeholder="Auto-estimate" /></div>
+              </div>
+              <div class="fg">
+                <label>7. Travel Style</label>
+                <div class="pill-selector-grid">
+                  <label class="pill-opt"><input type="radio" name="pf-style" value="Adventure" checked /><span class="pill-card">🧗 Adventure</span></label>
+                  <label class="pill-opt"><input type="radio" name="pf-style" value="Relaxation" /><span class="pill-card">🌅 Relaxation</span></label>
+                  <label class="pill-opt"><input type="radio" name="pf-style" value="Luxury" /><span class="pill-card">✦ Luxury</span></label>
+                  <label class="pill-opt"><input type="radio" name="pf-style" value="Budget" /><span class="pill-card">💰 Budget</span></label>
+                  <label class="pill-opt"><input type="radio" name="pf-style" value="Family" /><span class="pill-card">👨‍👩‍👧 Family</span></label>
+                  <label class="pill-opt"><input type="radio" name="pf-style" value="Solo" /><span class="pill-card">🧭 Solo</span></label>
+                </div>
+              </div>
+              <div class="fg">
+                <label>8. Interests</label>
+                <div class="interest-chips">
+                  <label class="int-opt"><input type="checkbox" name="pf-prefs" value="Nature" checked /><span class="int-chip">🌿 Nature</span></label>
+                  <label class="int-opt"><input type="checkbox" name="pf-prefs" value="Photography" checked /><span class="int-chip">📸 Photography</span></label>
+                  <label class="int-opt"><input type="checkbox" name="pf-prefs" value="Food" /><span class="int-chip">🍜 Food</span></label>
+                  <label class="int-opt"><input type="checkbox" name="pf-prefs" value="Shopping" /><span class="int-chip">🛍️ Shopping</span></label>
+                  <label class="int-opt"><input type="checkbox" name="pf-prefs" value="Culture" /><span class="int-chip">🎭 Culture</span></label>
+                  <label class="int-opt"><input type="checkbox" name="pf-prefs" value="Adventure" /><span class="int-chip">⛰️ Adventure</span></label>
+                  <label class="int-opt"><input type="checkbox" name="pf-prefs" value="Historical places" /><span class="int-chip">🏛️ Historical places</span></label>
+                </div>
+              </div>
+              <button type="submit" id="gen-btn" class="btn btn-primary btn-full btn-lg">
+                <span class="btn-inner"><span class="btn-spinner hidden"></span><span class="btn-txt">✨ GENERATE MY TRIP</span></span>
+              </button>
+              <div class="ai-notice">
+                <span>Demo Mode: Generates curated sample itineraries ready for future backend AI API integration.</span>
+              </div>
+            </form>
+          </div>
+
+          <div id="ai-output-panel">
+            <div id="itin-empty" class="itin-empty">
+              <div class="ie-orb">🌍</div>
+              <h3 style="color:#fff;margin-bottom:0.5rem">Ready to Build Your Itinerary</h3>
+              <p style="color:var(--text-muted);max-width:440px">Complete your trip inputs and click <strong>GENERATE MY TRIP</strong> to view your structured travel dashboard.</p>
+            </div>
+            <div id="itin-content" class="ai-dashboard hidden">
+              <div class="ai-overview-banner">
+                <div id="aob-bg" class="aob-bg"></div>
+                <div class="aob-inner">
+                  <div>
+                    <span id="itin-source-badge" class="eyebrow" style="margin-bottom:0.4rem">Sample AI Engine</span>
+                    <h2 id="itin-title" class="aob-title"></h2>
+                    <div id="itin-meta" class="aob-meta"></div>
+                    <p id="itin-overview" class="aob-overview"></p>
+                  </div>
+                  <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+                    <button type="button" id="save-trip-btn" class="btn btn-primary btn-sm">💾 Save Trip</button>
+                    <button type="button" id="bookmark-trip-btn" class="btn btn-glass btn-sm">🔖 Bookmark</button>
+                    <button type="button" id="print-itin-btn" class="btn btn-outline btn-sm">🖨️ Print</button>
+                  </div>
+                </div>
+              </div>
+              <div class="ai-kpi-grid">
+                <div class="ai-kpi"><div class="ai-kpi-lbl">Est. Total</div><div id="kpi-total" class="ai-kpi-val cyan">₹0</div></div>
+                <div class="ai-kpi"><div class="ai-kpi-lbl">Per Person</div><div id="kpi-pp" class="ai-kpi-val">₹0</div></div>
+                <div class="ai-kpi"><div class="ai-kpi-lbl">Duration</div><div id="kpi-days" class="ai-kpi-val">0 Days</div></div>
+                <div class="ai-kpi"><div class="ai-kpi-lbl">Style</div><div id="kpi-style" class="ai-kpi-val">—</div></div>
+              </div>
+              <div class="ai-reco-grid">
+                <div class="reco-box"><h4>📍 Recommended Places</h4><ul id="reco-places" class="reco-list"></ul></div>
+                <div class="reco-box"><h4>✨ Suggested Activities</h4><ul id="reco-activities" class="reco-list"></ul></div>
+                <div class="reco-box"><h4>🏨 Accommodation Suggestions</h4><ul id="reco-stays" class="reco-list"></ul></div>
+                <div class="reco-box"><h4>🍜 Food Recommendations</h4><ul id="reco-foods" class="reco-list"></ul></div>
+                <div class="reco-box"><h4>🚆 Transportation</h4><ul id="reco-transport" class="reco-list"></ul></div>
+                <div class="reco-box"><h4>💳 Estimated Expenses</h4><ul id="reco-expenses" class="reco-list"></ul></div>
+              </div>
+              <div id="timeline" class="timeline"></div>
+              <div class="card">
+                <h4 style="color:#fff">+ Add Custom Activity</h4>
+                <div class="add-act-row">
+                  <select id="aa-day"></select>
+                  <input type="time" id="aa-time" value="11:00" />
+                  <input type="text" id="aa-title" placeholder="Activity title…" />
+                  <select id="aa-cat">
+                    <option value="sightseeing">Sightseeing</option><option value="food">Food</option>
+                    <option value="adventure">Adventure</option><option value="relaxation">Relaxation</option>
+                    <option value="shopping">Shopping</option><option value="travel">Travel</option>
+                  </select>
+                  <input type="text" id="aa-notes" placeholder="Optional note…" />
+                  <button type="button" id="aa-add-btn" class="btn btn-primary btn-sm">Add</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="budget" class="section section-alt">
+      <div class="container">
+        <div class="sec-hd">
+          <span class="eyebrow">Smart Budget Calculator</span>
+          <h2 class="sec-title grad-text">EXPENSE &amp; COST ANALYTICS</h2>
+        </div>
+        <div class="budget-grid">
+          <div class="card">
+            <form id="bud-form" novalidate>
+              <div class="fg"><label for="bud-dest">Destination Preset</label><select id="bud-dest"><option value="">Custom Budget</option></select></div>
+              <div class="fg-row">
+                <div class="fg"><label for="bt">Travellers</label><input type="number" id="bt" min="1" max="50" value="2" /></div>
+                <div class="fg"><label for="bd">Days</label><input type="number" id="bd" min="1" max="365" value="5" /></div>
+              </div>
+              <div class="bud-cats">
+                <div class="fg"><label for="bc-hotel">🏨 Accommodation (₹)</label><input type="number" id="bc-hotel" min="0" value="24000" /></div>
+                <div class="fg"><label for="bc-food">🍜 Food (₹)</label><input type="number" id="bc-food" min="0" value="12000" /></div>
+                <div class="fg"><label for="bc-transport">✈️ Transportation (₹)</label><input type="number" id="bc-transport" min="0" value="18000" /></div>
+                <div class="fg"><label for="bc-sight">🧗 Activities (₹)</label><input type="number" id="bc-sight" min="0" value="9000" /></div>
+                <div class="fg" style="grid-column:span 2"><label for="bc-other">🎒 Other Expenses (₹)</label><input type="number" id="bc-other" min="0" value="4000" /></div>
+              </div>
+              <button type="button" id="bud-reset-btn" class="btn btn-outline btn-sm">↺ Reset</button>
+            </form>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:1.5rem">
+            <div class="card">
+              <div class="bud-totals-grid">
+                <div class="bt-card featured"><span class="bt-lbl">Total Estimated Cost</span><span id="bud-total" class="bt-val">₹0</span></div>
+                <div class="bt-card"><span class="bt-lbl">Per-Person Cost</span><span id="bud-per-trav" class="bt-val">₹0</span></div>
+                <div class="bt-card"><span class="bt-lbl">Per-Day Cost</span><span id="bud-per-day" class="bt-val">₹0</span></div>
+                <div class="bt-card"><span class="bt-lbl">Accommodation Total</span><span id="bud-acc-tot" class="bt-val">₹0</span></div>
+                <div class="bt-card"><span class="bt-lbl">Food Total</span><span id="bud-food-tot" class="bt-val">₹0</span></div>
+                <div class="bt-card"><span class="bt-lbl">Transportation Total</span><span id="bud-trans-tot" class="bt-val">₹0</span></div>
+                <div class="bt-card"><span class="bt-lbl">Activities Total</span><span id="bud-act-tot" class="bt-val">₹0</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="chart-wrap">
+                <div class="donut-container"><canvas id="donut-canvas" width="200" height="200"></canvas><div class="donut-center-text"><span id="donut-pct">0%</span><small>top</small></div></div>
+                <div id="donut-legend" class="donut-legend"></div>
+              </div>
+              <div id="bud-bars" style="margin-top:1.25rem"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="sec-hd"><span class="eyebrow">Destination Map</span><h2 class="sec-title grad-text">EXPLORE LOCATIONS</h2></div>
+        <div class="map-shell">
+          <div class="map-toolbar"><div id="map-dest-pills" class="map-dest-pills"></div></div>
+          <div id="leaflet-map"></div>
+          <div id="map-offline-fallback" class="empty-state hidden"><p>Map requires internet connection.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="foot-bottom">
+      <span>© 2026 TRIP TALES · YOUR WORLD. YOUR JOURNEY. YOUR STORY.</span>
+      <a href="dashboard.html" class="dc-explore-link">Open My Trips Dashboard →</a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/destinations.js" defer></script>
+  <script src="js/planner.js" defer></script>
+  <script src="js/budget.js" defer></script>
+  <script src="js/map.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      TT.initPlanner();
+      TT.initBudget();
+      const params = new URLSearchParams(window.location.search);
+      TT.initMap(params.get('dest'));
+    });
+  </script>
+</body>
+</html>

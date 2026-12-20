@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destination Guide — TRIP TALES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="inner-page">
+  <div id="scroll-prog" aria-hidden="true"></div>
+  <header id="site-header" role="banner"></header>
+
+  <main>
+    <!-- Full-Width Cinematic Cover -->
+    <section class="dest-hero-banner" aria-labelledby="dest-title">
+      <img id="dest-cover-img" src="images/hero-bg.jpg" alt="" class="dhb-img" />
+      <div class="dhb-ov"></div>
+      <div class="container dhb-content">
+        <span id="dest-country-eyebrow" class="eyebrow">Destination</span>
+        <h1 id="dest-title" class="hero-h1" style="margin-bottom:0.65rem">Loading…</h1>
+        <p id="dest-region" class="sec-sub" style="margin-bottom:1.5rem;max-width:680px"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.9rem;align-items:center">
+          <a id="plan-this-trip-btn" href="planner.html" class="btn btn-primary btn-lg">✈️ Plan This Trip</a>
+          <button type="button" id="dm-fav-btn" class="btn btn-glass">🤍 Save Destination</button>
+          <a href="explore.html" class="btn btn-outline">← All Destinations</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container dest-detail-grid">
+        <!-- Left Editorial Column -->
+        <div style="display:flex;flex-direction:column;gap:1.75rem">
+          <div class="card">
+            <h2 class="card-title">Introduction</h2>
+            <p id="dest-intro" style="color:var(--text-soft);line-height:1.8"></p>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">📍 Popular Attractions</h2>
+            <div id="dest-attractions" style="display:grid;grid-template-columns:1fr 1fr;gap:0.9rem"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">✦ Local Experiences</h2>
+            <ul id="dest-experiences" class="reco-list"></ul>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">🍽️ Food &amp; Culture</h2>
+            <p id="dest-food-culture" style="color:var(--text-soft);line-height:1.8"></p>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">💡 Travel Tips</h2>
+            <ul id="dest-tips" class="reco-list"></ul>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">📸 Photo Gallery</h2>
+            <div id="dest-gallery" class="gallery-grid"></div>
+          </div>
+
+          <div class="card" style="padding:0;overflow:hidden">
+            <div class="map-toolbar">
+              <strong style="color:#fff">🗺️ Interactive Location &amp; Nearby Attractions</strong>
+              <span style="font-size:0.78rem;color:var(--accent-cyan)">Click markers to inspect</span>
+            </div>
+            <div id="leaflet-map" style="height:380px"></div>
+            <div id="map-offline-fallback" class="empty-state hidden">
+              <div class="es-icon">🗺️</div>
+              <p style="color:var(--text-muted)">Map tiles require an internet connection.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar Column -->
+        <aside style="display:flex;flex-direction:column;gap:1.5rem">
+          <div class="glass-card" style="padding:1.75rem">
+            <span class="eyebrow">Essential Snapshot</span>
+            <div style="display:flex;flex-direction:column;gap:1rem;margin-top:0.5rem">
+              <div class="bt-card">
+                <span class="bt-lbl">Best Time to Visit</span>
+                <span id="dest-best-time" class="bt-val" style="font-size:1.05rem"></span>
+              </div>
+              <div class="bt-card">
+                <span class="bt-lbl">Suggested Trip Duration</span>
+                <span id="dest-duration" class="bt-val" style="font-size:1.05rem"></span>
+              </div>
+              <div class="bt-card">
+                <span class="bt-lbl">Estimated Travel Budget</span>
+                <span id="dest-budget" class="bt-val" style="font-size:1.15rem;color:var(--accent-cyan)"></span>
+                <small style="display:block;color:var(--text-dim);margin-top:0.25rem">Sample estimate; varies by season &amp; style.</small>
+              </div>
+              <a id="sidebar-plan-btn" href="planner.html" class="btn btn-primary btn-full">Plan This Trip →</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">🌤️ Weather Information</h3>
+            <div style="display:flex;flex-direction:column;gap:0.75rem">
+              <div class="bt-card"><span class="bt-lbl">Warm / Peak Season</span><span id="w-summer" style="color:#fff;font-size:0.9rem"></span></div>
+              <div class="bt-card"><span class="bt-lbl">Cool / Winter Season</span><span id="w-winter" style="color:#fff;font-size:0.9rem"></span></div>
+              <div class="ai-notice" style="margin-top:0"><span id="w-tip"></span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Related Destination Recommendations -->
+      <div style="margin-top:4rem">
+        <div class="sec-hd-row">
+          <div class="sec-hd">
+            <span class="eyebrow">Continue Exploring</span>
+            <h2 class="sec-title grad-text" style="font-size:clamp(1.6rem,3vw,2.3rem)">MORE RECOMMENDED DESTINATIONS</h2>
+          </div>
+          <a href="explore.html" class="btn btn-glass btn-sm">View All Destinations →</a>
+        </div>
+        <div id="dest-related" class="dest-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Gallery Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Gallery viewer" aria-hidden="true">
+    <button type="button" id="lb-close" class="lb-close" aria-label="Close">✕</button>
+    <button type="button" id="lb-prev" class="lb-prev" aria-label="Previous photo">‹</button>
+    <button type="button" id="lb-next" class="lb-next" aria-label="Next photo">›</button>
+    <figure>
+      <img id="lb-img" src="" alt="" class="lb-img" />
+      <figcaption id="lb-cap" class="lb-cap"></figcaption>
+    </figure>
+  </div>
+
+  <footer class="site-footer">
+    <div class="foot-bottom">
+      <span>© 2026 TRIP TALES · YOUR WORLD. YOUR JOURNEY. YOUR STORY.</span>
+      <a href="explore.html" class="dc-explore-link">Browse All Destinations →</a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/destinations.js" defer></script>
+  <script src="js/map.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const dest = TT.getDestBySlug(params.get('dest') || 'switzerland');
+      document.title = `${dest.name}, ${dest.country} — TRIP TALES`;
+
+      document.getElementById('dest-cover-img').src = dest.img;
+      document.getElementById('dest-cover-img').alt = `${dest.name} landscape`;
+      document.getElementById('dest-country-eyebrow').textContent = `${dest.flag} ${dest.country}`;
+      document.getElementById('dest-title').textContent = dest.name.toUpperCase();
+      document.getElementById('dest-region').textContent = `${dest.region} — ${dest.desc}`;
+      document.getElementById('dest-intro').textContent = dest.intro;
+      document.getElementById('dest-food-culture').textContent = dest.foodAndCulture || dest.desc;
+      document.getElementById('dest-best-time').textContent = dest.bestTime;
+      document.getElementById('dest-duration').textContent = dest.duration || '5 – 7 Days';
+      document.getElementById('dest-budget').textContent = dest.budgetLabel;
+      document.getElementById('w-summer').textContent = dest.weather.summer;
+      document.getElementById('w-winter').textContent = dest.weather.winter;
+      document.getElementById('w-tip').textContent = dest.weather.tip;
+
+      const planHref = `planner.html?dest=${encodeURIComponent(dest.slug)}`;
+      document.getElementById('plan-this-trip-btn').href = planHref;
+      document.getElementById('sidebar-plan-btn').href = planHref;
+
+      const favBtn = document.getElementById('dm-fav-btn');
+      favBtn.dataset.id = String(dest.id);
+      const isFav = TT.STATE.favs.has(String(dest.id));
+      favBtn.textContent = isFav ? '❤️ Saved to Favourites' : '🤍 Save Destination';
+      favBtn.addEventListener('click', () => {
+        TT.toggleFav(dest.id, favBtn);
+        const nowFav = TT.STATE.favs.has(String(dest.id));
+        favBtn.textContent = nowFav ? '❤️ Saved to Favourites' : '🤍 Save Destination';
+      });
+
+      document.getElementById('dest-attractions').innerHTML = dest.attractions.map(a => `
+        <div class="tip-card">
+          <div class="tip-title">${TT.sanitize(a.name)}</div>
+          <div class="tip-text">${TT.sanitize(a.note)}</div>
+        </div>`).join('');
+
+      document.getElementById('dest-experiences').innerHTML = dest.localExperiences.map(e => `<li>${TT.sanitize(e)}</li>`).join('');
+      document.getElementById('dest-tips').innerHTML = dest.tips.map(t => `<li>${TT.sanitize(t)}</li>`).join('');
+
+      // Gallery + Lightbox
+      const gallery = dest.gallery || [dest.img];
+      const galWrap = document.getElementById('dest-gallery');
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      let lbIdx = 0;
+
+      function openLb(i) {
+        lbIdx = (i + gallery.length) % gallery.length;
+        lbImg.src = gallery[lbIdx];
+        lbCap.textContent = `${dest.name} — Photo ${lbIdx + 1} of ${gallery.length}`;
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+      }
+      function closeLb() {
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+      }
+
+      galWrap.innerHTML = gallery.map((src, i) => `
+        <div class="gallery-item" data-idx="${i}" tabindex="0" role="button" aria-label="View photo ${i + 1}">
+          <img src="${src}" alt="${TT.sanitize(dest.name)} gallery ${i + 1}" loading="lazy"/>
+        </div>`).join('');
+
+      galWrap.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('click', () => openLb(parseInt(item.dataset.idx, 10)));
+        item.addEventListener('keydown', (e) => { if (e.key === 'Enter') openLb(parseInt(item.dataset.idx, 10)); });
+      });
+
+      document.getElementById('lb-close').addEventListener('click', closeLb);
+      document.getElementById('lb-prev').addEventListener('click', () => openLb(lbIdx - 1));
+      document.getElementById('lb-next').addEventListener('click', () => openLb(lbIdx + 1));
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        if (e.key === 'ArrowLeft') openLb(lbIdx - 1);
+        if (e.key === 'ArrowRight') openLb(lbIdx + 1);
+      });
+
+      TT.initMap(dest.slug);
+
+      // Related Destination Recommendations
+      const relWrap = document.getElementById('dest-related');
+      if (relWrap) {
+        TT.getRelatedDestinations(dest, 4).forEach(r => relWrap.appendChild(TT.buildDestCard(r)));
+        TT.observeReveal?.();
+      }
+    });
+  </script>
+</body>
+</html>

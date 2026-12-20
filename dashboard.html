@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Trips Dashboard — TRIP TALES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="inner-page">
+  <div id="scroll-prog" aria-hidden="true"></div>
+  <header id="site-header" role="banner"></header>
+
+  <main style="padding-top:5rem">
+    <section class="section">
+      <div class="container">
+        <div class="sec-hd">
+          <span class="eyebrow">Personal Travel Dashboard</span>
+          <h1 class="sec-title grad-text">MY TRIPS &amp; SAVED PLACES</h1>
+          <p class="sec-sub">Manage upcoming expeditions, saved itineraries, completed journeys, and bookmarked destinations.</p>
+        </div>
+
+        <div class="filter-bar" style="margin-bottom:1.5rem">
+          <div class="fb-search">
+            <i data-lucide="search" style="width:17px;height:17px;color:#61D9E8;flex-shrink:0"></i>
+            <label for="trip-search-input" class="sr-only">Filter trips</label>
+            <input type="search" id="trip-search-input" placeholder="Filter trips by destination, city, or style…" />
+          </div>
+          <a href="planner.html" class="btn btn-primary btn-sm">+ New AI Trip</a>
+        </div>
+
+        <div class="mytrips-tabs" role="tablist">
+          <button type="button" class="mt-tab active" data-tab="all" role="tab" aria-selected="true">All Trips</button>
+          <button type="button" class="mt-tab" data-tab="upcoming" role="tab" aria-selected="false">Upcoming Trips</button>
+          <button type="button" class="mt-tab" data-tab="saved" role="tab" aria-selected="false">Saved Trips</button>
+          <button type="button" class="mt-tab" data-tab="completed" role="tab" aria-selected="false">Completed Trips</button>
+          <button type="button" class="mt-tab" data-tab="favourites" role="tab" aria-selected="false">❤️ Saved Destinations</button>
+        </div>
+
+        <div id="mytrips-grid" class="mytrips-grid"></div>
+
+        <div id="mytrips-empty" class="empty-state hidden">
+          <div class="es-icon">🧳</div>
+          <h3>No trips found</h3>
+          <p style="color:var(--text-muted);margin:0.5rem 0 1.25rem">Plan a journey with the AI Smart Trip Planner and save it here.</p>
+          <a href="planner.html" class="btn btn-primary btn-sm">Launch AI Planner</a>
+        </div>
+
+        <!-- Packing Checklist Preserved -->
+        <div class="card" style="margin-top:3rem">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem">
+            <div>
+              <h2 class="card-title" style="margin-bottom:0.25rem">🎒 Smart Packing Checklist</h2>
+              <span id="pack-count" style="font-size:0.84rem;color:var(--accent-cyan)">0 / 0 packed</span>
+            </div>
+            <button type="button" id="pack-clear-btn" class="btn btn-outline btn-sm">Clear All</button>
+          </div>
+          <div class="pack-prog-bar" style="margin:0.9rem 0 1.25rem"><div id="ppb-fill" class="ppb-fill"></div></div>
+          <div id="pack-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cm-title" aria-hidden="true">
+    <div class="modal-box confirm-box">
+      <h3 id="cm-title" style="color:#fff;margin-bottom:0.5rem">Delete Trip?</h3>
+      <p id="cm-msg" style="color:var(--text-muted);margin-bottom:1.5rem"></p>
+      <div style="display:flex;gap:0.75rem;justify-content:center">
+        <button type="button" id="cm-cancel" class="btn btn-outline btn-sm">Cancel</button>
+        <button type="button" id="cm-ok" class="btn btn-danger btn-sm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="foot-bottom">
+      <span>© 2026 TRIP TALES · YOUR WORLD. YOUR JOURNEY. YOUR STORY.</span>
+      <a href="explore.html" class="dc-explore-link">Explore Destinations →</a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/destinations.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      TT.initDashboard();
+      TT.initPackingList();
+    });
+  </script>
+</body>
+</html>

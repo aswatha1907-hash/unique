@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login &amp; Profile — TRIP TALES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="inner-page">
+  <header id="site-header" role="banner"></header>
+
+  <main class="auth-page-section">
+    <div class="auth-shell">
+      <div id="auth-forms-wrap">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="tab-login-btn" class="auth-tab active" role="tab">Sign In</button>
+          <button type="button" id="tab-forgot-btn" class="auth-tab" role="tab">Reset Password</button>
+        </div>
+
+        <!-- Login Panel -->
+        <div id="auth-login-panel" class="auth-panel active" role="tabpanel">
+          <span class="eyebrow">Welcome Back</span>
+          <h1 style="font-family:var(--ff-display);font-size:1.75rem;color:#fff;margin-bottom:0.4rem">Sign In to Trip Tales</h1>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1.5rem">Access your saved journeys and travel profile.</p>
+
+          <form id="login-form" novalidate>
+            <div class="fg">
+              <label for="li-email">Email Address *</label>
+              <input type="email" id="li-email" placeholder="explorer@triptales.app" required autocomplete="email" />
+              <span class="ferr" id="li-email-err" role="alert"></span>
+            </div>
+            <div class="fg">
+              <label for="li-pass">Password *</label>
+              <div class="pw-wrap">
+                <input type="password" id="li-pass" placeholder="Enter your password" required autocomplete="current-password" />
+                <button type="button" class="pw-toggle" data-target="li-pass" aria-label="Toggle password visibility">👁</button>
+              </div>
+              <span class="ferr" id="li-pass-err" role="alert"></span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;font-size:0.82rem">
+              <button type="button" id="open-forgot-link" style="color:var(--accent-cyan)">Forgot password?</button>
+              <a href="register.html" style="color:var(--text-soft)">Create account →</a>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full btn-lg">Sign In</button>
+            <div id="login-error" class="auth-error hidden" role="alert"></div>
+            <div class="ai-notice">
+              <span>Frontend demo auth stores display name &amp; email only — passwords are never stored in browser storage. Ready for PHP/MySQL backend.</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Forgot Password Panel -->
+        <div id="auth-forgot-panel" class="auth-panel" role="tabpanel">
+          <span class="eyebrow">Account Recovery</span>
+          <h2 style="font-family:var(--ff-display);font-size:1.65rem;color:#fff;margin-bottom:0.4rem">Reset Password</h2>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1.5rem">Enter your registered email to receive recovery instructions.</p>
+          <form id="forgot-form" novalidate>
+            <div class="fg">
+              <label for="fg-email">Email Address *</label>
+              <input type="email" id="fg-email" placeholder="explorer@triptales.app" required autocomplete="email" />
+              <span class="ferr" id="fg-email-err" role="alert"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send Recovery Link</button>
+            <button type="button" id="back-to-login-link" class="btn btn-outline btn-full" style="margin-top:0.65rem">← Back to Sign In</button>
+            <div id="forgot-success" class="auth-success hidden" role="status"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- User Profile Panel (shown when logged in) -->
+      <div id="profile-panel" class="hidden">
+        <span class="eyebrow">Traveller Profile</span>
+        <div style="display:flex;align-items:center;gap:1rem;margin:0.75rem 0 1.5rem">
+          <div id="prof-avatar" style="width:56px;height:56px;border-radius:50%;background:var(--grad-cyan-blue);color:#061018;font-size:1.5rem;font-weight:800;display:flex;align-items:center;justify-content:center">T</div>
+          <div>
+            <h2 id="prof-name" style="color:#fff;font-family:var(--ff-display)">Traveller</h2>
+            <p id="prof-email" style="font-size:0.86rem;color:var(--text-muted)"></p>
+          </div>
+        </div>
+        <div class="fg-row" style="margin-bottom:1.5rem">
+          <div class="bt-card"><span class="bt-lbl">Saved Trips</span><span id="prof-trips-count" class="bt-val">0</span></div>
+          <div class="bt-card"><span class="bt-lbl">Saved Places</span><span id="prof-favs-count" class="bt-val">0</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.65rem">
+          <a href="dashboard.html" class="btn btn-primary btn-full">Open My Trips Dashboard</a>
+          <a href="planner.html" class="btn btn-glass btn-full">Plan a New Journey</a>
+          <button type="button" id="prof-logout-btn" class="btn btn-outline btn-full">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => TT.initAuthPage());
+  </script>
+</body>
+</html>

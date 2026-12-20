@@ -1,0 +1,7 @@
+backup_v3/
+node_modules/
+.env
+.env.*
+config.php
+*.sql
+*.log
